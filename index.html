@@ -251,225 +251,181 @@ footer{
 }
 
 /* =========================================
-   ESTILOS DEL BOT DE GUÍA (AÑADIDO)
+   ESTILOS DEL BOT DE GUÍA (NUEVO)
    ========================================= */
-
-.bot-toggle-btn{
-    position:fixed;
-    bottom:25px;
-    right:25px;
-    width:60px;
-    height:60px;
-    border-radius:50%;
-    background:linear-gradient(135deg, #c026d3, #7c3aed);
-    color:#ffffff;
-    border:2px solid #f0abfc;
-    box-shadow:0 0 20px rgba(192, 38, 211, 0.55);
-    cursor:pointer;
-    z-index:1100;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    font-size:1.6rem;
-    transition:transform .3s, box-shadow .3s;
+.guide-bot-btn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #c026d3, #7c3aed);
+    border: 2px solid #f0abfc;
+    color: #fff;
+    font-size: 28px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(217, 70, 239, 0.5);
+    z-index: 1001;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.bot-toggle-btn:hover{
-    transform:scale(1.08);
-    box-shadow:0 0 28px rgba(232, 121, 249, 0.75);
+.guide-bot-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 25px rgba(232, 121, 249, 0.75);
 }
 
-.bot-status-dot{
-    position:absolute;
-    top:2px;
-    right:2px;
-    width:13px;
-    height:13px;
-    background:#22c55e;
-    border:2px solid #090414;
-    border-radius:50%;
+.guide-bot-window {
+    position: fixed;
+    bottom: 100px;
+    right: 25px;
+    width: 340px;
+    max-width: calc(100vw - 50px);
+    background: rgba(25, 12, 51, 0.96);
+    backdrop-filter: blur(12px);
+    border: 1px solid #d946ef;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.7);
+    z-index: 1001;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    animation: fadeInUp 0.25s ease;
 }
 
-.bot-window{
-    position:fixed;
-    bottom:98px;
-    right:25px;
-    width:350px;
-    max-width:calc(100vw - 50px);
-    background:#120826;
-    border:1px solid #d946ef;
-    border-radius:16px;
-    box-shadow:0 15px 40px rgba(0, 0, 0, 0.8);
-    z-index:1100;
-    display:none;
-    flex-direction:column;
-    overflow:hidden;
-    animation:botSlideUp .25s ease-out;
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
-.bot-window.active{
-    display:flex;
+.guide-bot-header {
+    background: linear-gradient(90deg, #2e1065, #4c1d95);
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #3b1d6e;
 }
 
-@keyframes botSlideUp{
-    from{
-        opacity:0;
-        transform:translateY(15px);
-    }
-    to{
-        opacity:1;
-        transform:translateY(0);
-    }
+.guide-bot-title {
+    font-weight: bold;
+    color: #f5d0fe;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
-.bot-header{
-    background:#090414;
-    padding:14px 18px;
-    border-bottom:1px solid #3b1d6e;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
+.status-dot {
+    width: 9px;
+    height: 9px;
+    background: #34d399;
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 8px #34d399;
 }
 
-.bot-header-info{
-    display:flex;
-    align-items:center;
-    gap:10px;
+.guide-bot-close {
+    background: none;
+    border: none;
+    color: #cbd5e1;
+    font-size: 1.3rem;
+    cursor: pointer;
+    line-height: 1;
 }
 
-.bot-avatar{
-    width:32px;
-    height:32px;
-    border-radius:50%;
-    background:#190c33;
-    border:1px solid #e879f9;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    font-size:1rem;
-    color:#f0abfc;
+.guide-bot-close:hover {
+    color: #f0abfc;
 }
 
-.bot-title{
-    font-weight:bold;
-    color:#e879f9;
-    font-size:0.95rem;
+.guide-bot-messages {
+    padding: 15px;
+    height: 240px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 0.9rem;
 }
 
-.bot-subtitle{
-    font-size:0.75rem;
-    color:#22c55e;
+.bot-msg, .user-msg {
+    padding: 10px 14px;
+    border-radius: 12px;
+    line-height: 1.45;
+    max-width: 85%;
 }
 
-.bot-close{
-    background:none;
-    border:none;
-    color:#94a3b8;
-    font-size:1.3rem;
-    cursor:pointer;
-    transition:.2s;
+.bot-msg {
+    background: #261247;
+    color: #e2e8f0;
+    border: 1px solid #3b1d6e;
+    align-self: flex-start;
+    border-bottom-left-radius: 2px;
 }
 
-.bot-close:hover{
-    color:#ffffff;
+.user-msg {
+    background: linear-gradient(135deg, #c026d3, #7c3aed);
+    color: #ffffff;
+    align-self: flex-end;
+    border-bottom-right-radius: 2px;
 }
 
-.bot-messages{
-    padding:16px;
-    height:270px;
-    overflow-y:auto;
-    display:flex;
-    flex-direction:column;
-    gap:12px;
-    scrollbar-width:thin;
-    scrollbar-color:#3b1d6e #120826;
+.guide-bot-options {
+    padding: 10px 15px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    border-top: 1px solid #261247;
+    background: rgba(9, 4, 20, 0.5);
 }
 
-.bot-msg{
-    max-width:85%;
-    padding:10px 14px;
-    border-radius:12px;
-    font-size:0.9rem;
-    line-height:1.5;
+.opt-chip {
+    background: rgba(217, 70, 239, 0.15);
+    border: 1px solid #c026d3;
+    color: #f5d0fe;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: 0.2s;
 }
 
-.bot-msg.assistant{
-    background:#190c33;
-    border:1px solid #3b1d6e;
-    color:#e2e8f0;
-    align-self:flex-start;
-    border-bottom-left-radius:2px;
+.opt-chip:hover {
+    background: #c026d3;
+    color: #fff;
 }
 
-.bot-msg.user{
-    background:linear-gradient(135deg, #c026d3, #7c3aed);
-    color:#ffffff;
-    align-self:flex-end;
-    border-bottom-right-radius:2px;
+.guide-bot-input-area {
+    display: flex;
+    border-top: 1px solid #3b1d6e;
+    background: #090414;
 }
 
-.bot-quick-actions{
-    padding:10px 14px;
-    background:#0d051c;
-    border-top:1px solid #3b1d6e;
-    display:flex;
-    flex-wrap:wrap;
-    gap:6px;
+.guide-bot-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 12px 14px;
+    color: #fff;
+    font-size: 0.88rem;
+    outline: none;
 }
 
-.bot-chip{
-    background:#190c33;
-    color:#f0abfc;
-    border:1px solid #3b1d6e;
-    border-radius:20px;
-    padding:5px 11px;
-    font-size:0.78rem;
-    cursor:pointer;
-    transition:.2s;
+.guide-bot-send {
+    background: transparent;
+    border: none;
+    color: #e879f9;
+    padding: 0 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
 }
 
-.bot-chip:hover{
-    border-color:#e879f9;
-    background:#3b1d6e;
-    color:#ffffff;
-}
-
-.bot-input-area{
-    display:flex;
-    border-top:1px solid #3b1d6e;
-    background:#090414;
-    padding:8px;
-    gap:8px;
-}
-
-.bot-input{
-    flex:1;
-    background:#190c33;
-    border:1px solid #3b1d6e;
-    border-radius:8px;
-    padding:8px 12px;
-    color:#ffffff;
-    font-size:0.88rem;
-    outline:none;
-}
-
-.bot-input:focus{
-    border-color:#e879f9;
-}
-
-.bot-send{
-    background:linear-gradient(135deg, #c026d3, #7c3aed);
-    color:#ffffff;
-    border:none;
-    border-radius:8px;
-    padding:0 14px;
-    cursor:pointer;
-    font-weight:bold;
-    transition:.2s;
-}
-
-.bot-send:hover{
-    opacity:0.9;
+.guide-bot-send:hover {
+    color: #fff;
 }
 
 </style>
@@ -648,146 +604,124 @@ Diseñado y desarrollado por Iara Pineda.
 </footer>
 
 <!-- =========================================
-     BOT DE GUÍA (AÑADIDO)
+     BOT DE GUÍA FLOTANTE (NUEVO)
      ========================================= -->
+<button class="guide-bot-btn" id="botToggle" title="Asistente Guía de Iara">🤖</button>
 
-<button class="bot-toggle-btn" id="botToggle" aria-label="Abrir guía del portafolio" title="Guía del Portafolio">
-    🤖
-    <span class="bot-status-dot"></span>
-</button>
-
-<div class="bot-window" id="botWindow">
-    <div class="bot-header">
-        <div class="bot-header-info">
-            <div class="bot-avatar">🤖</div>
-            <div>
-                <div class="bot-title">Asistente de Guía</div>
-                <div class="bot-subtitle">● En línea • Portafolio Iara Pineda</div>
-            </div>
+<div class="guide-bot-window" id="botWindow">
+    <div class="guide-bot-header">
+        <div class="guide-bot-title">
+            <span class="status-dot"></span> Guía Virtual • Iara Pineda
         </div>
-        <button class="bot-close" id="botClose" aria-label="Cerrar chat">&times;</button>
+        <button class="guide-bot-close" id="botClose">&times;</button>
     </div>
 
-    <div class="bot-messages" id="botMessages">
-        <div class="bot-msg assistant">
-            ¡Hola! Bienvenido al portafolio de <strong>Iara Pineda</strong>. Puedo guiarte por su filosofía de trabajo, sus competencias técnicas o su trayectoria en el judo. ¿Qué deseas explorar?
+    <div class="guide-bot-messages" id="botMessages">
+        <div class="bot-msg">
+            ¡Hola! Soy el asistente guía del portafolio de <strong>Iara Pineda</strong>. ¿Qué sección te gustaría explorar o sobre qué tema quieres saber más?
         </div>
     </div>
 
-    <div class="bot-quick-actions">
-        <button class="bot-chip" data-action="about">Filosofía</button>
-        <button class="bot-chip" data-action="habilidades">Competencias</button>
-        <button class="bot-chip" data-action="judo">Perfil en el Judo</button>
-        <button class="bot-chip" data-action="autora">Sobre Iara</button>
+    <div class="guide-bot-options">
+        <button class="opt-chip" onclick="handleQuickOption('enfoque')">Filosofía</button>
+        <button class="opt-chip" onclick="handleQuickOption('habilidades')">Competencias Tech</button>
+        <button class="opt-chip" onclick="handleQuickOption('judo')">Perfil en Judo</button>
+        <button class="opt-chip" onclick="handleQuickOption('autora')">Sobre Iara</button>
     </div>
 
-    <form class="bot-input-area" id="botForm">
-        <input type="text" class="bot-input" id="botInput" placeholder="Escribe una consulta..." autocomplete="off">
-        <button type="submit" class="bot-send">Enviar</button>
-    </form>
+    <div class="guide-bot-input-area">
+        <input type="text" id="botInput" class="guide-bot-input" placeholder="Escribe una pregunta o sección..." onkeypress="if(event.key==='Enter') sendUserMessage()">
+        <button class="guide-bot-send" onclick="sendUserMessage()">Enviar</button>
+    </div>
 </div>
 
 <script>
-(function(){
     const botToggle = document.getElementById('botToggle');
     const botWindow = document.getElementById('botWindow');
     const botClose = document.getElementById('botClose');
     const botMessages = document.getElementById('botMessages');
-    const botForm = document.getElementById('botForm');
     const botInput = document.getElementById('botInput');
-    const quickChips = document.querySelectorAll('.bot-chip');
 
-    // Abrir / Cerrar ventana del bot
     botToggle.addEventListener('click', () => {
-        botWindow.classList.toggle('active');
-        if (botWindow.classList.contains('active')) {
-            botInput.focus();
-        }
+        botWindow.style.display = botWindow.style.display === 'flex' ? 'none' : 'flex';
     });
 
     botClose.addEventListener('click', () => {
-        botWindow.classList.remove('active');
+        botWindow.style.display = 'none';
     });
 
-    // Agregar mensajes al chat
-    function addMessage(text, sender) {
+    function addMessage(text, isUser = false) {
         const msgDiv = document.createElement('div');
-        msgDiv.className = `bot-msg ${sender}`;
+        msgDiv.className = isUser ? 'user-msg' : 'bot-msg';
         msgDiv.innerHTML = text;
         botMessages.appendChild(msgDiv);
         botMessages.scrollTop = botMessages.scrollHeight;
     }
 
-    // Desplazamiento suave a secciones
-    function goToSection(sectionId) {
-        const target = document.getElementById(sectionId);
-        if (target) {
-            target.scrollIntoView({ behavior: 'smooth' });
-        }
+    function navigateTo(sectionId) {
+        const el = document.getElementById(sectionId);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
     }
 
-    // Respuestas del guía
-    function processGuideResponse(query) {
-        const q = query.toLowerCase();
-
-        if (q.includes('enfoque') || q.includes('filosof') || q.includes('about') || q.includes('trabajo')) {
-            goToSection('about');
-            return 'Su <strong>Filosofía Profesional</strong> combina pensamiento estratégico y adaptabilidad bajo presión para anticipar errores y optimizar cada solución. Te llevé a esa sección.';
-        }
-        if (q.includes('habilidad') || q.includes('competencia') || q.includes('tecnolog') || q.includes('html') || q.includes('css') || q.includes('sistema')) {
-            goToSection('habilidades');
-            return 'En <strong>Competencias Técnicas</strong> destaca su dominio de <em>HTML5 Semántico</em>, <em>CSS3 Adaptativo</em>, <em>Análisis de Sistemas</em> y <em>Gestión y Despliegue</em>.';
-        }
-        if (q.includes('judo') || q.includes('deporte') || q.includes('tatami') || q.includes('atleta') || q.includes('seiryoku')) {
-            goToSection('judo');
-            return 'Su experiencia en el <strong>Judo Competitivo</strong> aporta lectura táctica, resiliencia y el principio <em>Seiryoku Zenyo</em> (máxima eficiencia con el mínimo esfuerzo) aplicado al software.';
-        }
-        if (q.includes('iara') || q.includes('pineda') || q.includes('autora') || q.includes('perfil') || q.includes('quien') || q.includes('quién')) {
-            goToSection('autora');
-            return '<strong>Iara Pineda</strong> es estudiante de Ingeniería en Sistemas y atleta de alto rendimiento en judo. Aquí tienes su resumen personal.';
-        }
-        if (q.includes('inicio') || q.includes('arriba') || q.includes('subir')) {
-            goToSection('inicio');
-            return 'Volviendo al inicio del portafolio.';
-        }
-        if (q.includes('hola') || q.includes('buenas') || q.includes('saludos')) {
-            return '¡Hola! Usa los botones rápidos de abajo o pregúntame sobre su <strong>filosofía</strong>, <strong>competencias técnicas</strong>, <strong>perfil en el judo</strong> o <strong>sobre Iara</strong>.';
-        }
-
-        return 'Puedo llevarte a cualquier sección del portafolio: <strong>Filosofía</strong>, <strong>Competencias</strong>, <strong>Perfil en el Judo</strong> o <strong>Sobre Iara</strong>. ¿Cuál te interesa ver?';
-    }
-
-    // Botones rápidos
-    quickChips.forEach(chip => {
-        chip.addEventListener('click', () => {
-            const action = chip.getAttribute('data-action');
-            const label = chip.textContent;
-            addMessage(label, 'user');
-
+    function handleQuickOption(topic) {
+        if (topic === 'enfoque') {
+            addMessage('Muéstrame su filosofía profesional', true);
             setTimeout(() => {
-                const reply = processGuideResponse(action);
-                addMessage(reply, 'assistant');
-            }, 250);
-        });
-    });
+                addMessage('Te llevo a <strong>Filosofía Profesional</strong>. Iara aplica el pensamiento estratégico y la calma bajo presión del combate al desarrollo de software.');
+                navigateTo('about');
+            }, 300);
+        } else if (topic === 'habilidades') {
+            addMessage('¿Cuáles son sus competencias técnicas?', true);
+            setTimeout(() => {
+                addMessage('Domina <strong>HTML5 Semántico, CSS3 Adaptativo, Análisis de Sistemas y Gestión/Despliegue</strong>. Te llevo a esa sección.');
+                navigateTo('habilidades');
+            }, 300);
+        } else if (topic === 'judo') {
+            addMessage('Cuéntame sobre su perfil en el Judo', true);
+            setTimeout(() => {
+                addMessage('Como atleta competitiva, aplica principios como <em>Seiryoku Zenyo</em> (máxima eficiencia con mínimo esfuerzo) al código limpio. Desplazando a <strong>Trayectoria en el Judo</strong>...');
+                navigateTo('judo');
+            }, 300);
+        } else if (topic === 'autora') {
+            addMessage('¿Quién es Iara Pineda?', true);
+            setTimeout(() => {
+                addMessage('Iara es estudiante de <strong>Ingeniería en Sistemas</strong> y competidora de judo. Aquí tienes su resumen personal.');
+                navigateTo('autora');
+            }, 300);
+        }
+    }
 
-    // Escritura libre
-    botForm.addEventListener('submit', (e) => {
-        e.preventDefault();
+    function sendUserMessage() {
         const text = botInput.value.trim();
         if (!text) return;
-
-        addMessage(text, 'user');
+        addMessage(text, true);
         botInput.value = '';
 
+        const lower = text.toLowerCase();
         setTimeout(() => {
-            const reply = processGuideResponse(text);
-            addMessage(reply, 'assistant');
-        }, 300);
-    });
-})();
+            if (lower.includes('judo') || lower.includes('deporte') || lower.includes('atleta') || lower.includes('tatami')) {
+                addMessage('Iara combina el judo competitivo con la ingeniería, aplicando lectura táctica y resiliencia. Te llevo a la sección de <strong>Judo</strong>.');
+                navigateTo('judo');
+            } else if (lower.includes('habilidad') || lower.includes('tecnologia') || lower.includes('html') || lower.includes('css') || lower.includes('sistema') || lower.includes('web')) {
+                addMessage('Sus fortalezas técnicas incluyen HTML5, CSS3, análisis de sistemas y despliegue web. Te muestro sus <strong>Competencias Técnicas</strong>.');
+                navigateTo('habilidades');
+            } else if (lower.includes('filosofia') || lower.includes('enfoque') || lower.includes('estrategia')) {
+                addMessage('Su enfoque se basa en anticipar errores y optimizar cada movimiento. Te desplazo a <strong>Filosofía Profesional</strong>.');
+                navigateTo('about');
+            } else if (lower.includes('quien') || lower.includes('iara') || lower.includes('sobre') || lower.includes('perfil') || lower.includes('autora')) {
+                addMessage('Iara Pineda es estudiante de Ingeniería en Sistemas y atleta de alto rendimiento. Te llevo a <strong>Sobre Mí</strong>.');
+                navigateTo('autora');
+            } else if (lower.includes('inicio') || lower.includes('arriba')) {
+                addMessage('Volviendo al inicio del portafolio.');
+                navigateTo('inicio');
+            } else {
+                addMessage('Puedo guiarte a través de su <strong>Filosofía</strong>, <strong>Competencias Técnicas</strong>, <strong>Perfil en el Judo</strong> o <strong>Sobre Mí</strong>. ¡Usa los botones rápidos o escríbeme qué buscas!');
+            }
+        }, 350);
+    }
 </script>
 
 </body>
 
 </html>
+
